@@ -1,7 +1,6 @@
 import { use, useState } from 'react'
-//import reactLogo from './assets/react.svg'
-//import viteLogo from '/vite.svg'
 import './style.css'
+import Trash from '/src/assets/trash.svg'
 
 function Home() {
 
@@ -18,26 +17,22 @@ function Home() {
     <div className='container'>
       <form>
         <h1>Sign User</h1>
-        <input name="name" type='text' />
-        <br />
-        <input name="age" type='number' />
-        <br />
-        <input name="email" type='email' />
-        <br />
-        <input name="password" type='password' />
-        <br />
-        <button type="button">SignIn User</button>
+        <input placeholder="Name" name="name" type='text' />
+        <input placeholder="Age" name="age" type='number' />
+        <input placeholder="Email" name="email" type='email' />
+        <input placeholder="Password" name="password" type='password' />
+        <button type="button">SIGN IN</button>
       </form>
 
       {Users.map((user) => (
-        <div key={user.id}>
+        <div key={user.id} className='card'>
           <div>
-            <p>Name: {user.name}</p>
-            <p>Age: {user.age}</p>
-            <p>Email: {user.email}</p>
+            <p>Name: <span>{user.name}</span></p>
+            <p>Age: <span>{user.age}</span></p>
+            <p>Email: <span>{user.email}</span></p>
           </div>
           <button>
-            <img src="" />
+            <img src={Trash} />
           </button>
 
         </div>
